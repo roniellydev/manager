@@ -1,3 +1,4 @@
+using Manager.Core.Exceptions;
 using Manager.Domain.Validators;
 
 namespace Manager.Domain.Entities
@@ -47,7 +48,7 @@ namespace Manager.Domain.Entities
                 foreach(var error in validation.Errors)
                     _errors.Add(error.ErrorMessage);
 
-                throw new Exception("Alguns campos estão inválidos" + _errors[0]);
+                throw new DomainException("Alguns campos estão inválidos", _errors);
             }
 
             return true;
